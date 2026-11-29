@@ -9,6 +9,12 @@ export default function App() {
 
   const [tempScale, setTempScale] = useState("F")
   const [status, setStatus] = useState("landing")
+  const currentLocation = "";
+
+  function getLocation(location) {
+    console.log(location);
+    setStatus("loading");
+  }
 
   return (
     <main>
@@ -18,7 +24,10 @@ export default function App() {
       />
       {status === "landing" && <Welcome />}
       <div className="main-content">
-        <SearchBar />
+        <SearchBar 
+          getLocation={getLocation}
+        />
+
         {status !== "landing" && <WeatherCard 
           status={status}
           setStatus={setStatus}

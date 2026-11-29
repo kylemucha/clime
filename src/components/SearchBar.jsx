@@ -1,15 +1,14 @@
 import SearchIcon from "../images/search-icon.png";
 
-export default function SearchBar() {
+export default function SearchBar(props) {
 
   function handleSearch(e) {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
     const location = formData.get("location").trim();
-
     if(!location) return;
-    console.log(location);
+    props.getLocation(location);
   }
 
   return (
