@@ -1,10 +1,21 @@
 import SearchIcon from "../images/search-icon.png";
 
 export default function SearchBar() {
+
+  function handleSearch(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const location = formData.get("location").trim();
+
+    if(!location) return;
+    console.log(location);
+  }
+
   return (
-    <div className="search-bar">
+    <form onSubmit={handleSearch} className="search-bar">
       <img src={SearchIcon} />
-      <input type="text" placeholder="search for a city..." />
-    </div>
+      <input name="location" type="text" placeholder="search for a city..." />
+    </form>
   );
 }

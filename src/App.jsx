@@ -8,7 +8,7 @@ import WeatherCard from "./components/WeatherCard";
 export default function App() {
 
   const [tempScale, setTempScale] = useState("F")
-  const [status, setStatus] = useState("error")
+  const [status, setStatus] = useState("landing")
 
   return (
     <main>
