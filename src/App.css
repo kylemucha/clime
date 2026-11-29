@@ -1,4 +1,7 @@
 header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
   font-size: 28px;
   color: #ffffff;
 }
@@ -30,6 +33,37 @@ input:focus {
   margin-left: 32px;
   margin-right: 8px;
   margin-bottom: 5px;
+}
+
+.toggle {
+  margin: 24px 32px;
+  background-color: #484848;
+  width: 100px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+}
+
+.toggle button {
+  width: 44px;
+  height: 32px;
+  border-radius: 999px;
+  font-size: 20px;
+  border: none;
+  background-color: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toggle button.toggle-selected {
+  background-color: #FFFFFF;
+  color: #171717;
 }
 
 .welcome-message {
@@ -75,7 +109,7 @@ input:focus {
 }
 
 .search-bar {
-  display:flex;
+  display: flex;
   align-items: center;
   background-color: #ffffff;
   min-width: 400px;
