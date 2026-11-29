@@ -1,14 +1,14 @@
 import "./App.css";
 import { useState } from "react"
 import Header from "./components/Header";
+import SearchBar from "./components/SearchBar"
 import Welcome from "./components/Welcome";
 import WeatherCard from "./components/WeatherCard";
-import SearchIcon from "./images/search-icon.png";
 
 export default function App() {
 
   const [tempScale, setTempScale] = useState("F")
-  const [status, setStatus] = useState("landing")
+  const [status, setStatus] = useState("error")
 
   return (
     <main>
@@ -18,11 +18,11 @@ export default function App() {
       />
       {status === "landing" && <Welcome />}
       <div className="main-content">
-        <div className="search-bar">
-          <img src={SearchIcon} />
-          <input type="text" placeholder="search for a city..." />
-        </div>
-        <WeatherCard />
+        <SearchBar />
+        {status !== "landing" && <WeatherCard 
+          status={status}
+          setStatus={setStatus}
+        />}
       </div>
     </main>
   );

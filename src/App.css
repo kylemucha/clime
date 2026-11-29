@@ -1,3 +1,12 @@
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 header {
   display: flex;
   flex-direction: row;
@@ -106,7 +115,7 @@ input:focus {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  margin: 50px;
+  margin: 200px;
 }
 
 .search-bar {
@@ -127,4 +136,47 @@ input:focus {
   width: 14px;
   height: 14px;
   margin-right: 5px;
+}
+
+.weather-card {
+  width: 400px;
+  background-color: #FFFFFF;
+  height: auto;
+  margin-top: 24px;
+  border-radius: 16px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 16px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #DEDEDE;
+  border-top-color: #353535;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.weather-card-footer {
+  font-size: 12px;
+  color: #8E8C8C;
+}
+
+.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin: 16px;
+}
+
+.error-icon {
+  width: 24px;
+  height: 24px;
 }

@@ -1,7 +1,32 @@
-export default function WeatherCard() {
+import failedIcon from "../images/not-found.png"
+
+export default function WeatherCard(props) {
   return (
-    <div>
-      these nuts
+    <div className="weather-card">
+      {props.status === "loading" && (
+        <div className="loading">
+          <div className="loading-spinner"></div>
+          <p>fetching weather...</p>
+          <p className="weather-card-footer">just a moment.</p>
+        </div>
+      )}
+
+      {props.status === "error" && (
+        <div className="error">
+          <img className="error-icon" src={failedIcon} />
+          <p>city not found.</p>
+          <p className="weather-card-footer">try searching for another city.</p>
+        </div>
+      )}
+
+      {props.status === "success" && (
+        <div>
+          <p>weather goes here.</p>
+        </div>
+      )}
+
     </div>
-  )
+
+    
+  );
 }
