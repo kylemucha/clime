@@ -15,19 +15,26 @@ export default function App() {
       const response = await fetch(
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(location)}&count=1`,
       );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status}`);
+      }
+
       const data = await response.json();
       if (!data.results?.length) {
         setStatus("error");
         return;
       }
-      setStatus("success");
       const {
         latitude,
         longitude,
         name: city,
         admin1: state,
       } = data.results[0];
-    } catch (error) {}
+    } catch (error) {
+      console.error(error.message);
+      setStatus("error");
+    }
   }
 
   return (
