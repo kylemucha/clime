@@ -161,6 +161,7 @@ input:focus {
   border-top-color: #353535;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
+  margin-top: 24px;
 }
 
 .weather-card-footer {
@@ -179,4 +180,5 @@ input:focus {
 .error-icon {
   width: 24px;
   height: 24px;
+  margin-top: 24px;
 }
