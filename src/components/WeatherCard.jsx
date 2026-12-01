@@ -1,4 +1,4 @@
-import failedIcon from "../images/not-found.png"
+import failedIcon from "../images/not-found.png";
 
 export default function WeatherCard(props) {
   return (
@@ -21,14 +21,45 @@ export default function WeatherCard(props) {
 
       {props.status === "success" && (
         <div className="success">
-          <p>{props.weatherData.city}, {props.weatherData.state}</p>
-          <p>current weather</p>
-          <p>{props.tempScale === "F" ? Math.floor((props.weatherData.temperature) * 1.8 + 32) : props.weatherData.temperature}</p>
+          <div className="success-main">
+            <div>
+              <p>
+                {props.weatherData.city}, {props.weatherData.state}
+              </p>
+              <p>current weather</p>
+              <p>
+                {props.tempScale === "F"
+                  ? Math.floor(props.weatherData.temperature * 1.8 + 32)
+                  : props.weatherData.temperature}
+              </p>
+              <p>{props.weatherData.weatherDescription}</p>
+            </div>
+            <img src={failedIcon} />
+          </div>
+          <div></div>
+          <div className="success-footer">
+            <div>
+              <img />
+              <p>humidity</p>
+              <p>{props.weatherData.humidity}%</p>
+            </div>
+            <div>
+              <img />
+              <p>wind</p>
+              <p>{props.weatherData.wind_speed} mph</p>
+            </div>
+            <div>
+              <img />
+              <p>feels like</p>
+              <p>
+                {props.tempScale === "F"
+                  ? Math.floor(props.weatherData.feels_like * 1.8 + 32)
+                  : props.weatherData.feels_like}
+              </p>
+            </div>
+          </div>
         </div>
       )}
-
     </div>
-
-    
   );
 }

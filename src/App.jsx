@@ -12,7 +12,7 @@ export default function App() {
   const [weatherData, setWeatherData] = useState(null);
 
   function getWeatherCodeDescription(code) {
-    return descriptions[code];
+    return descriptions[code] ?? "Unknown weather condition";
   }
 
   async function getLocation(location) {
