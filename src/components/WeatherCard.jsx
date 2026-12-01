@@ -20,8 +20,10 @@ export default function WeatherCard(props) {
       )}
 
       {props.status === "success" && (
-        <div>
-          <p>weather goes here.</p>
+        <div className="success">
+          <p>{props.weatherData.city}, {props.weatherData.state}</p>
+          <p>current weather</p>
+          <p>{props.tempScale === "F" ? Math.floor((props.weatherData.temperature) * 1.8 + 32) : props.weatherData.temperature}</p>
         </div>
       )}
 

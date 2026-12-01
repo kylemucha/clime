@@ -8,6 +8,7 @@ import WeatherCard from "./components/WeatherCard";
 export default function App() {
   const [tempScale, setTempScale] = useState("F");
   const [status, setStatus] = useState("landing");
+  const [weatherData, setWeatherData] = useState(null);
 
   async function getLocation(location) {
     setStatus("loading");
@@ -33,7 +34,9 @@ export default function App() {
       } = data.results[0];
 
       const weather = await getWeather(latitude, longitude);
-      
+      console.log({ city, state, ...weather });
+      setWeatherData({ city, state, ...weather });
+      setStatus("success")
     } catch (error) {
       console.error(error.message);
       setStatus("error");
@@ -43,36 +46,30 @@ export default function App() {
   async function getWeather(latitude, longitude) {
     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=relative_humidity_2m,temperature_2m,wind_speed_10m,apparent_temperature,weather_code&wind_speed_unit=mph`;
 
-    try {
-      const response = await fetch(weatherUrl);
+    const response = await fetch(weatherUrl);
 
-      if (!response.ok) {
-        throw new Error(`HTTP error: ${response.status}`);
-      }
-      const data = await response.json();
-      if (!data.current) {
-        setStatus("error");
-        return;
-      }
-
-      const {
-        relative_humidity_2m: humidity,
-        temperature_2m: temperature,
-        wind_speed_10m: wind_speed,
-        apparent_temperature: feels_like,
-        weather_code,
-      } = data.current;
-      console.log({
-  humidity,
-  temperature,
-  wind_speed,
-  feels_like,
-  weather_code,
-});
-    } catch (error) {
-      console.error(error.message);
-      setStatus("error");
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
     }
+    const data = await response.json();
+    if (!data.current) {
+      throw new Error("Could not get weather");
+    }
+
+    const {
+      relative_humidity_2m: humidity,
+      temperature_2m: temperature,
+      wind_speed_10m: wind_speed,
+      apparent_temperature: feels_like,
+      weather_code,
+    } = data.current;
+    return {
+      humidity,
+      temperature,
+      wind_speed,
+      feels_like,
+      weather_code,
+    };
   }
 
   return (
@@ -83,7 +80,7 @@ export default function App() {
         <SearchBar getLocation={getLocation} />
 
         {status !== "landing" && (
-          <WeatherCard status={status} setStatus={setStatus} />
+          <WeatherCard tempScale={tempScale} status={status} setStatus={setStatus} weatherData={weatherData} />
         )}
       </div>
     </main>
