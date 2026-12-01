@@ -31,6 +31,9 @@ export default function App() {
         name: city,
         admin1: state,
       } = data.results[0];
+
+      const weather = await getWeather(latitude, longitude);
+      
     } catch (error) {
       console.error(error.message);
       setStatus("error");
@@ -57,8 +60,15 @@ export default function App() {
         temperature_2m: temperature,
         wind_speed_10m: wind_speed,
         apparent_temperature: feels_like,
-        weather_code: weather_code,
+        weather_code,
       } = data.current;
+      console.log({
+  humidity,
+  temperature,
+  wind_speed,
+  feels_like,
+  weather_code,
+});
     } catch (error) {
       console.error(error.message);
       setStatus("error");
