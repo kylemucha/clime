@@ -1,4 +1,5 @@
 import "./App.css";
+import { descriptions } from "../weatherCodeToDescription";
 import { useState } from "react";
 import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
@@ -9,6 +10,10 @@ export default function App() {
   const [tempScale, setTempScale] = useState("F");
   const [status, setStatus] = useState("landing");
   const [weatherData, setWeatherData] = useState(null);
+
+  function getWeatherCodeDescription(code) {
+    return descriptions[code];
+  }
 
   async function getLocation(location) {
     setStatus("loading");
@@ -36,7 +41,7 @@ export default function App() {
       const weather = await getWeather(latitude, longitude);
       console.log({ city, state, ...weather });
       setWeatherData({ city, state, ...weather });
-      setStatus("success")
+      setStatus("success");
     } catch (error) {
       console.error(error.message);
       setStatus("error");
@@ -63,12 +68,15 @@ export default function App() {
       apparent_temperature: feels_like,
       weather_code,
     } = data.current;
+
+    const weatherDescription = getWeatherCodeDescription(weather_code);
+
     return {
       humidity,
       temperature,
       wind_speed,
       feels_like,
-      weather_code,
+      weatherDescription,
     };
   }
 
@@ -80,7 +88,12 @@ export default function App() {
         <SearchBar getLocation={getLocation} />
 
         {status !== "landing" && (
-          <WeatherCard tempScale={tempScale} status={status} setStatus={setStatus} weatherData={weatherData} />
+          <WeatherCard
+            tempScale={tempScale}
+            status={status}
+            setStatus={setStatus}
+            weatherData={weatherData}
+          />
         )}
       </div>
     </main>
