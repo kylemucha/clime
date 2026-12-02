@@ -1,14 +1,17 @@
 import { clsx } from "clsx";
 
 export default function Header(props) {
-
-  const favicon = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day.svg"
+  const favicon =
+    "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day.svg";
 
   return (
     <header>
       <div className="brand">
-        <img className="brand-icon" src={favicon} alt="clime icon" />
-        <p>clime.</p>
+        <button onClick={()=>props.setStatus("landing")}>
+          <img className="brand-icon" src={favicon} alt="clime icon" />
+        </button>
+        
+        <button className="brand-title" onClick={()=>props.setStatus("landing")}>clime.</button>
       </div>
       <div className="toggle">
         <button

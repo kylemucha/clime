@@ -40,7 +40,7 @@ export default function WeatherCard(props) {
           <div className="success-main">
             <div>
               <p className="success-location">
-                {props.weatherData.state === undefined ? props.weatherData.country :
+                {props.weatherData.state === undefined ? props.weatherData.country.toLowerCase() :
                 `${props.weatherData.city.toLowerCase()}, ${props.weatherData.state.toLowerCase()}`}
               </p>
               <p className="success-current-weather">current weather</p>

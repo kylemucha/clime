@@ -86,7 +86,7 @@ export default function App() {
 
   return (
     <main>
-      <Header tempScale={tempScale} setTempScale={setTempScale} />
+      <Header tempScale={tempScale} setTempScale={setTempScale} setStatus={setStatus}/>
       {status === "landing" && <Welcome />}
       <div className="main-content">
         <SearchBar getLocation={getLocation} />

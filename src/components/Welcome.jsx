@@ -6,11 +6,11 @@ export default function Welcome() {
     <div className="welcome-message">
       <div className="welcome-message-header">
         <p>Welcome to</p>
-        <img src={favicon} alt="clime icon" />
+        <img className="welcome-message-icon"src={favicon} alt="clime icon" />
         <p className="welcome-message-brand">clime.</p>
       </div>
-      <p className="welcome-message-body">check the weather with aura</p>
-      <p className="welcome-message-footer">search for your city to get started.</p>
+      <p className="welcome-message-body">a minimalistic way to check the weather</p>
+      <p className="welcome-message-footer">search for your city to get started</p>
     </div>
   );
 }

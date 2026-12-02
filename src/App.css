@@ -36,12 +36,20 @@ input:focus {
   align-items: center;
 }
 
+.brand button {
+  cursor: pointer;
+}
+
 .brand-icon {
   width: 56px;
   height: 56px;
   flex-shrink: 0;
   margin-left: 32px;
-  margin-bottom: 2px;
+  margin-right: 0;
+}
+
+.brand-title {
+  margin-left: -7px;
 }
 
 .toggle {
@@ -104,8 +112,13 @@ input:focus {
   color: #8e8c8c;
 }
 
+.welcome-message-icon {
+  margin-left: -5px;
+}
+
 .welcome-message-brand {
   font-size: 56px;
+  margin-left: -15px;
 }
 
 .main-content {
@@ -113,7 +126,7 @@ input:focus {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  margin: 200px;
+  margin: 100px;
 }
 
 .search-bar {
