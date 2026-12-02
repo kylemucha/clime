@@ -1,4 +1,5 @@
 import "./App.css";
+import { Analytics } from "@vercel/analytics/next"
 import { descriptions } from "../weatherCodeToDescription";
 import { useState } from "react";
 import Header from "./components/Header";
@@ -100,6 +101,7 @@ export default function App() {
           />
         )}
       </div>
+      <Analytics />
     </main>
   );
 }
