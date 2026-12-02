@@ -41,7 +41,6 @@ input:focus {
   height: 56px;
   flex-shrink: 0;
   margin-left: 32px;
-  margin-right: 1px;
   margin-bottom: 2px;
 }
 
@@ -94,8 +93,6 @@ input:focus {
 .welcome-message-header img {
   width: 100px;
   height: 100px;
-  margin-left: 1px;
-  margin-right: 1px;
   margin-bottom: 10px;
 }
 
@@ -192,19 +189,26 @@ input:focus {
 }
 
 .success-location {
+  font-size: 16px;
+  font-weight: 600;
 
 }
 
 .success-current-weather {
-
+  font-size: 10px;
+  font-weight: 400;
+  color: #8E8C8C;
 }
 
 .success-temperature {
-
+  font-size: 40px;
+  font-weight: 600;
 }
 
 .success-description {
-
+  font-size: 14px;
+  font-weight: 600;
+  color: #8E8C8C;
 }
 
 .divider {
@@ -213,4 +217,32 @@ input:focus {
   opacity: 50%;
   height: 1px;
   width: 350px;
+}
+
+.success-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 24px;
+}
+
+.success-footer-info  {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.success-footer-info p {
+  margin: 0;
+}
+
+.success-footer-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #8E8C8C;
+}
+
+.success-footer-number {
+  font-weight: 600;
+  font-size: 20px;
 }

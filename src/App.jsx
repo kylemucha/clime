@@ -36,11 +36,12 @@ export default function App() {
         longitude,
         name: city,
         admin1: state,
+        country,
       } = data.results[0];
 
       const weather = await getWeather(latitude, longitude);
-      console.log({ city, state, ...weather });
-      setWeatherData({ city, state, ...weather });
+      console.log({ city, state, country, ...weather });
+      setWeatherData({ city, state, country, ...weather });
       setStatus("success");
     } catch (error) {
       console.error(error.message);
@@ -49,7 +50,7 @@ export default function App() {
   }
 
   async function getWeather(latitude, longitude) {
-    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=relative_humidity_2m,temperature_2m,wind_speed_10m,apparent_temperature,weather_code,is_day&wind_speed_unit=mph`;
+    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=relative_humidity_2m,temperature_2m,wind_speed_10m,apparent_temperature,weather_code,is_day&wind_speed_unit=mph`
     
     const response = await fetch(weatherUrl);
 
@@ -66,8 +67,8 @@ export default function App() {
       temperature_2m: temperature,
       wind_speed_10m: wind_speed,
       apparent_temperature: feels_like,
-      is_day,
       weather_code,
+      is_day,
     } = data.current;
 
     const weatherDescription = getWeatherCodeDescription(weather_code).toLowerCase();
@@ -78,8 +79,8 @@ export default function App() {
       wind_speed,
       feels_like,
       weatherDescription,
-      is_day,
       weather_code,
+      is_day,
     };
   }
 
