@@ -37,12 +37,12 @@ input:focus {
 }
 
 .brand-icon {
-  width: 28px;
-  height: auto;
+  width: 56px;
+  height: 56px;
   flex-shrink: 0;
   margin-left: 32px;
-  margin-right: 8px;
-  margin-bottom: 5px;
+  margin-right: 1px;
+  margin-bottom: 2px;
 }
 
 .toggle {
@@ -92,10 +92,10 @@ input:focus {
 }
 
 .welcome-message-header img {
-  width: 56px;
-  height: 56px;
-  margin-left: 15px;
-  margin-right: 5px;
+  width: 100px;
+  height: 100px;
+  margin-left: 1px;
+  margin-right: 1px;
   margin-bottom: 10px;
 }
 

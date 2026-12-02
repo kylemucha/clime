@@ -1,7 +1,9 @@
 import { clsx } from "clsx";
-import favicon from "../images/favicon.png";
 
 export default function Header(props) {
+
+  const favicon = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day.svg"
+
   return (
     <header>
       <div className="brand">

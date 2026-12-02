@@ -1,6 +1,7 @@
-import favicon from "../images/favicon.png";
-
 export default function Welcome() {
+
+  const favicon = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day.svg"
+
   return (
     <div className="welcome-message">
       <div className="welcome-message-header">
