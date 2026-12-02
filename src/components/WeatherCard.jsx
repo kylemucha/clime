@@ -51,7 +51,7 @@ export default function WeatherCard(props) {
                 <p className="success-temperature">
                   {props.tempScale === "F"
                     ? `${Math.floor(props.weatherData.temperature * 1.8 + 32)}°F`
-                    : `${props.weatherData.temperature}°C`}
+                    : `${Math.floor(props.weatherData.temperature)}°C`}
                 </p>
               }
               <p className="success-description">
@@ -100,7 +100,7 @@ export default function WeatherCard(props) {
               <p className="success-footer-number">
                 {props.tempScale === "F"
                   ? `${Math.floor(props.weatherData.feels_like * 1.8 + 32)}°F`
-                  : `${props.weatherData.feels_like}°C`}
+                  : `${Math.floor(props.weatherData.feels_like)}°C`}
               </p>
             </div>
           </div>
