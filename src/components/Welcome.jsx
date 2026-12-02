@@ -9,7 +9,7 @@ export default function Welcome() {
         <img className="welcome-message-icon"src={favicon} alt="clime icon" />
         <p className="welcome-message-brand">clime.</p>
       </div>
-      <p className="welcome-message-body">a minimalistic way to check the weather</p>
+      <p className="welcome-message-body">weather simplified</p>
       <p className="welcome-message-footer">search for your city to get started</p>
     </div>
   );
