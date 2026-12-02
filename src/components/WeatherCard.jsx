@@ -31,18 +31,18 @@ export default function WeatherCard(props) {
         <div className="success">
           <div className="success-main">
             <div>
-              <p>
+              <p className="success-location">
                 {props.weatherData.city.toLowerCase()}, {props.weatherData.state.toLowerCase()}
               </p>
-              <p>current weather</p>
-              {<p>
+              <p className="success-current-weather">current weather</p>
+              {<p className="success-temperature">
                 {props.tempScale === "F"
                   ? `${Math.floor(props.weatherData.temperature * 1.8 + 32)}°F`
                   : `${props.weatherData.temperature}°C`}
               </p>}
-              <p>{props.weatherData.weatherDescription}</p>
+              <p className="success-description">{props.weatherData.weatherDescription}</p>
             </div>
-            <img src={getIcon(props.weatherData.weather_code)} />
+            <img src={getIcon(props.weatherData.weather_code)}width="100" height="100" />
           </div>
           <div className="divider"></div>
           <div className="success-footer">

@@ -1,12 +1,12 @@
-const clearDay = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/clear-day.svg"
-const cloudSun = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day.svg"
-const cloud = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/cloudy.svg"
-const cloudFog = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day-fog.svg"
-const cloudDrizzle = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day-drizzle.svg"
-const cloudRain = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day-rain.svg"
-const cloudSnow = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/partly-cloudy-day-snow.svg"
-const cloudLightning = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/thunderstorms.svg"
-const cloudHail = "https://cdn.meteocons.com/3.0.0-next.10/svg/line/hail.svg"
+const clearDay = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/clear-day.svg"
+const cloudSun = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/partly-cloudy-day.svg"
+const cloud = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/cloudy.svg"
+const cloudFog = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/partly-cloudy-day-fog.svg"
+const cloudDrizzle = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/partly-cloudy-day-drizzle.svg"
+const cloudRain = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/partly-cloudy-day-rain.svg"
+const cloudSnow = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/partly-cloudy-day-snow.svg"
+const cloudLightning = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/thunderstorms.svg"
+const cloudHail = "https://cdn.meteocons.com/3.0.0-next.10/svg/flat/hail.svg"
 
 export const icons = {
   0: clearDay,

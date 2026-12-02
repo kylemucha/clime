@@ -183,3 +183,34 @@ input:focus {
   height: 24px;
   margin-top: 24px;
 }
+
+.success-main {
+  display: flex;
+  justify-content: space-between;
+  margin: 24px;
+  align-items: center;
+}
+
+.success-location {
+
+}
+
+.success-current-weather {
+
+}
+
+.success-temperature {
+
+}
+
+.success-description {
+
+}
+
+.divider {
+  margin: 24px;
+  background-color: #8E8C8C;
+  opacity: 50%;
+  height: 1px;
+  width: 350px;
+}
