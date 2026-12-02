@@ -1,6 +1,14 @@
 import failedIcon from "../images/not-found.png";
+import { icons } from "../../weatherCodeToIcons";
+
+
 
 export default function WeatherCard(props) {
+
+  function getIcon(code) {
+    return icons[code];
+  }
+
   return (
     <div className="weather-card">
       {props.status === "loading" && (
@@ -24,19 +32,19 @@ export default function WeatherCard(props) {
           <div className="success-main">
             <div>
               <p>
-                {props.weatherData.city}, {props.weatherData.state}
+                {props.weatherData.city.toLowerCase()}, {props.weatherData.state.toLowerCase()}
               </p>
               <p>current weather</p>
-              <p>
+              {<p>
                 {props.tempScale === "F"
-                  ? Math.floor(props.weatherData.temperature * 1.8 + 32)
-                  : props.weatherData.temperature}
-              </p>
+                  ? `${Math.floor(props.weatherData.temperature * 1.8 + 32)}°F`
+                  : `${props.weatherData.temperature}°C`}
+              </p>}
               <p>{props.weatherData.weatherDescription}</p>
             </div>
-            <img src={failedIcon} />
+            <img src={getIcon(props.weatherData.weather_code)} />
           </div>
-          <div></div>
+          <div className="divider"></div>
           <div className="success-footer">
             <div>
               <img />
@@ -53,8 +61,8 @@ export default function WeatherCard(props) {
               <p>feels like</p>
               <p>
                 {props.tempScale === "F"
-                  ? Math.floor(props.weatherData.feels_like * 1.8 + 32)
-                  : props.weatherData.feels_like}
+                  ? `${Math.floor(props.weatherData.feels_like * 1.8 + 32)}°F`
+                  : `${props.weatherData.feels_like}°C`}
               </p>
             </div>
           </div>

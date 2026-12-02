@@ -49,8 +49,8 @@ export default function App() {
   }
 
   async function getWeather(latitude, longitude) {
-    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=relative_humidity_2m,temperature_2m,wind_speed_10m,apparent_temperature,weather_code&wind_speed_unit=mph`;
-
+    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=relative_humidity_2m,temperature_2m,wind_speed_10m,apparent_temperature,weather_code,is_day&wind_speed_unit=mph`;
+    
     const response = await fetch(weatherUrl);
 
     if (!response.ok) {
@@ -66,10 +66,11 @@ export default function App() {
       temperature_2m: temperature,
       wind_speed_10m: wind_speed,
       apparent_temperature: feels_like,
+      is_day,
       weather_code,
     } = data.current;
 
-    const weatherDescription = getWeatherCodeDescription(weather_code);
+    const weatherDescription = getWeatherCodeDescription(weather_code).toLowerCase();
 
     return {
       humidity,
@@ -77,6 +78,8 @@ export default function App() {
       wind_speed,
       feels_like,
       weatherDescription,
+      is_day,
+      weather_code,
     };
   }
 
