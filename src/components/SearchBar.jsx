@@ -13,7 +13,7 @@ export default function SearchBar(props) {
 
   return (
     <form onSubmit={handleSearch} className="search-bar">
-      <img src={SearchIcon} />
+      <img src={SearchIcon} alt="search icon" />
       <input name="location" type="text" placeholder="search for a city..." />
     </form>
   );

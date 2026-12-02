@@ -7,7 +7,7 @@ export default function Header(props) {
   return (
     <header>
       <div className="brand">
-        <img className="brand-icon" src={favicon} />
+        <img className="brand-icon" src={favicon} alt="clime icon" />
         <p>clime.</p>
       </div>
       <div className="toggle">
