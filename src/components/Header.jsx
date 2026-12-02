@@ -11,7 +11,7 @@ export default function Header(props) {
           <img className="brand-icon" src={favicon} alt="clime icon" />
         </button>
         
-        <button className="brand-title" onClick={()=>props.setStatus("landing")}>clime.</button>
+        <button className="brand-title" onClick={()=>props.setStatus("landing")}>clime</button>
       </div>
       <div className="toggle">
         <button
